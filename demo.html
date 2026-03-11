@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <title>Kok Input Filter Demo</title>
+
+        <!-- Meta Tags -->
+        <meta charset="UTF-8"/> <!-- 문자 인코딩 설정 -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/> <!-- 반응형 웹 설정 -->
+        <meta name="format-detection" content="telephone=no"/> <!-- 전화번호 자동 감지 비활성화 -->
+        <meta name="robots" content="index, follow"/> <!-- 검색 엔진 크롤링 설정 -->
+        <meta name="title" content="프로젝트명"/> <!-- 제목 설정 -->
+        <meta name="description" content="프로젝트설명"/> <!-- 설명 설정 -->
+        <meta name="keywords" content="키워드"/> <!-- 키워드 설정 -->
+        <meta name="author" content="attickok"/> <!-- 작성자 설정 -->
+
+        <!-- Open Graph Meta Tags(SNS 공유) -->
+        <meta property="og:type" content="website" /> <!-- 타입 설정 -->
+        <meta property="og:title" content="프로젝트명" /> <!-- 제목 설정 -->
+        <meta property="og:description" content="프로젝트설명" /> <!-- 설명 설정 -->
+        <meta property="og:image" content="./assets/images/thumbnail.png" /> <!-- 이미지 설정 -->
+        <meta property="og:url" content="project_url" /> <!-- URL 설정 -->
+
+        <!-- Progressive Web App -->
+        <link rel="manifest" href="/manifest.json">
+
+        <!-- Favicon Links -->
+        <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicons/favicon-16x16.png"> <!-- 16x16 파비콘 -->
+        <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicons/favicon-32x32.png"> <!-- 32x32 파비콘 -->
+        <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicons/favicon-64x64.png"> <!-- 64x64 파비콘 -->
+        <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicons/favicon-180x180.png"> <!-- 애플 터치 아이콘 -->
+
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+
+        <!-- CSS Stylesheet -->
+        <link rel="stylesheet" href="./styles/main.css">
+        <link rel="stylesheet" href="./kok-input-decorator.css">
+        <style>
+            body {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h3>인풋필드 데코레이터 데모</h3>
+        
+        <article class="kok-input-group"
+                 data-layout="vertical"
+                 data-required="true"
+                 data-type="int"
+                 data-regexp="/[a-z]/g"
+                 data-valid-regexp="/[0-9]{10}/g">
+            <label class="kok-input-label" data-required-text="필수" data-required-type="badge">프로젝트명</label>
+            <input type="text" class="kok-input-field" placeholder="프로젝트명을 입력해주세요" required>
+            <span class="kok-input-field-required-msg">프로젝트명은 필수 입력 값입니다.</span>
+            <span class="kok-input-field-danger-msg">프로젝트명은 숫자만 입력해야합니다.</span>
+            <span class="kok-input-field-warning-msg">프로젝트명은 숫자 10자 이상으로 입력하면 좋습니다.</span>
+            <span class="kok-input-field-success-msg">프로젝트명을 잘 입력하셨네요.</span>
+        </article>
+
+        <article class="kok-input-group" data-layout="horizontal" data-type="variable">
+            <label class="kok-input-label">변수명</label>
+            <input type="text" class="kok-input-field" placeholder="숫자, 영문, 언더바만 입력 가능">
+            <span class="kok-input-field-danger-msg">변수명이 올바르지 않습니다.</span>
+        </article>
+
+        <article class="kok-input-group" data-layout="vertical" data-required="true" data-type="int">
+            <label class="kok-input-label" data-required-text="필수" data-required-type="badge">프로젝트명</label>
+            <input type="text" id="number" class="kok-input-field" placeholder="숫자만 입력 가능" required>
+            <span class="kok-input-field-required-msg">프로젝트명은 필수 입력 값입니다.</span>
+            <span class="kok-input-field-danger-msg">숫자만 입력해야 합니다.</span>
+        </article>
+
+        <article class="kok-input-group" data-layout="horizontal" data-type="email">
+            <label class="kok-input-label" data-required-text="*" data-required-type="text">이메일</label>
+            <input type="text" class="kok-input-field" placeholder="example@email.com" required>
+            <span class="kok-input-field-required-msg">이메일은 필수 입력 값입니다.</span>
+            <span class="kok-input-field-danger-msg">이메일 형식이 올바르지 않습니다.</span>
+            <span class="kok-input-field-success-msg">사용 가능한 이메일입니다.</span>
+        </article>
+
+        <article class="kok-input-group" data-layout="vertical" data-type="date">
+            <label class="kok-input-label">출시일 (YYYY-MM-DD)</label>
+            <input type="text" class="kok-input-field" placeholder="2026-03-10">
+            <span class="kok-input-field-danger-msg">날짜 형식(YYYY-MM-DD)을 맞춰주세요.</span>
+            <span class="kok-input-field-success-msg">좋은 날짜입니다.</span>
+        </article>
+
+        <article class="kok-input-group" data-layout="vertical" data-regexp="^\d{4}$">
+            <label class="kok-input-label">PIN 번호</label>
+            <input type="password" class="kok-input-field" maxlength="4" placeholder="****">
+            <span class="kok-input-field-danger-msg">4자리 숫자만 입력 가능합니다.</span>
+            <span class="kok-input-field-success-msg">PIN 번호가 입력되었습니다.</span>
+        </article>
+
+        <article class="kok-input-group" data-layout="vertical" data-valid-regexp="^.{10,}$">
+            <label class="kok-input-label">상세 설명</label>
+            <input type="text" id="description" class="kok-input-field" placeholder="10자 이상 입력해주세요" required>
+            <span class="kok-input-field-required-msg">설명은 필수 입력 값입니다.</span>
+            <span class="kok-input-field-warning-msg">10자 이상 입력하면 더 좋습니다.</span>
+            <span class="kok-input-field-success-msg">완벽한 설명입니다!</span>
+        </article>
+
+        <article class="kok-input-group" data-layout="horizontal" data-type="korean">
+            <label class="kok-input-label">작성자 성함</label>
+            <input type="text" id="name" class="kok-input-field" placeholder="한글만 입력하세요">
+            <span class="kok-input-field-danger-msg">한글만 입력 가능합니다.</span>
+        </article>
+
+        <!-- scripts-->
+        <script src="./kok-input-decorator.js"></script>
+        <script>
+            new KokInputDecorator().init(); 
+        </script>
+    </body>
+</html>
